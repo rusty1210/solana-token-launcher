@@ -6,9 +6,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Loader2, AlertCircle, CheckCircle2 } from 'lucide-react';
-import Header from '@/components/header';
-import Footer from '@/components/footer';
-import DevnetInfoSection from "@/components/devent-info-section";
+import DevnetInfoSection from "@/components/Airdrop/devent-info-section";
 
 // Move this outside the component
 const connection = new Connection("https://api.devnet.solana.com");
@@ -65,7 +63,6 @@ function SolAirdrop() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8">
         <DevnetInfoSection />
@@ -137,7 +134,6 @@ function SolAirdrop() {
           </CardContent>
         </Card>
       </main>
-      <Footer />
     </div>
   );
 }
