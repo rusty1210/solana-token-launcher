@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Providers } from "./providers";
-import { Inter } from 'next/font/google'
-const inter = Inter({ subsets: ['latin'] })
-
+import { Providers } from "../providers/providers";
+import { Inter } from "next/font/google";
+import Header from "@/components/header";
+import Footer from "@/components/footer";
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'SolanaLauncher - Create and Manage Solana Tokens',
-  description: 'Launch your own Solana token with ease using SolanaLauncher. Create, mint, and manage tokens on the Solana blockchain.',
-}
-
+  title: "SolanaLauncher - Create and Manage Solana Tokens",
+  description:
+    "Launch your own Solana token with ease using SolanaLauncher. Create, mint, and manage tokens on the Solana blockchain.",
+};
 
 export default function RootLayout({
   children,
@@ -18,11 +19,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>   
-           <Providers>
-        {children}
+      <body className={inter.className}>
+        <Providers>
+          <Header />
 
-      </Providers>
+          {children}
+          <Footer />
+        </Providers>
       </body>
     </html>
   );
